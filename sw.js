@@ -1,4 +1,4 @@
-const C='sh26-2026-11-27b';const F=['./','index.html','data.enc.json','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='sh26-2026-11-27f';const F=['./','index.html','data.enc.json','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','h/h11.jpg','h/h12.jpg','h/h21.jpg','h/h22.jpg','h/h3.jpg','h/h41.jpg','h/h51.jpg','h/h52.jpg','h/h61.jpg','h/h62.jpg','h/h71.jpg','h/h72.jpg','h/h81.jpg','h/h82.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
