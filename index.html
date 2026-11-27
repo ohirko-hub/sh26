@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f4b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SH26">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<title>SH26 – dostawcy</title>
+<style>
+/* VOICE: rzeczowy notatnik negocjatora, czytany na stoisku jedną ręką
+   IDEA: karta dostawcy z segregatora targowego – jedna strona, wszystko pod kciukiem
+   PICTURE: lista dnia z dużymi godzinami i halą/stoiskiem po prawej; karta z blokiem "gdzie"
+   COLOUR and TYPE: oxford blue band, białe panele, magenta tylko dla "sprawdź"/aktywnego; system UI (offline, bez fontów z sieci)
+   LAYOUT: jedna kolumna max 720px, sticky pasek z wyszukiwarką i dniami */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--pan:light-dark(#fff,#0e1a3a);--ink:light-dark(#0b1f4b,#e8ecf7);--mut:light-dark(#56627e,#9aa6c4);--line:light-dark(#d9deea,#22305a);--band:#0b1f4b;--acc:#e0115f;--ok:light-dark(#0a7a4b,#4fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+.top{background:var(--band);color:#fff;padding:14px max(4vw,14px) 10px;position:sticky;top:0;z-index:5}
+.top h1{margin:0 0 8px;font-size:20px;line-height:1.1}
+.top h1 small{font-weight:400;opacity:.75;font-size:14px}
+#q{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:0;background:#fff;color:#0b1f4b}
+.chipsrow{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+.dc{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #ffffff55;background:transparent;color:#fff;font-size:14px}
+.dc[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+main{max-width:720px;margin:0 auto;padding:12px max(3vw,10px) 60px}
+.day h2{font-size:15px;margin:18px 4px 6px;color:var(--mut);font-weight:600}
+.day h2 small{font-weight:400}
+.day ol{list-style:none;margin:0;padding:0;background:var(--pan);border-radius:12px;overflow:hidden}
+.day li+li{border-top:1px solid var(--line)}
+.day li a{display:grid;grid-template-columns:52px minmax(0,1fr) auto 14px;gap:10px;align-items:center;padding:11px 12px;text-decoration:none;min-height:56px}
+.tm{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.nm b{display:block;font-size:16px;line-height:1.2}.nm small{color:var(--mut);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl{text-align:right;font-size:13px;line-height:1.25;color:var(--mut);white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--line)}
+.dot[data-s=zrobione]{background:var(--ok);border-color:var(--ok)}.dot[data-s="częściowo"]{background:#e9a10a;border-color:#e9a10a}.dot[data-s=nie]{background:var(--acc);border-color:var(--acc)}
+.info{background:var(--pan);border-radius:12px;padding:4px 14px;margin-top:18px}
+.info summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.info p{margin:.3em 0;font-size:14px;color:var(--mut)}
+.card{background:var(--pan);border-radius:14px;margin:16px 0;overflow:hidden}
+.ch{background:var(--band);color:#fff;padding:14px 16px}
+.ch .k{font-size:13px;opacity:.8}
+.ch h2{margin:2px 0 6px;font-size:28px;line-height:1.05}
+.wh{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;font-size:18px;font-weight:600}
+.wh span:first-child{background:#fff;color:#0b1f4b;border-radius:8px;padding:2px 10px}
+.flag{margin:12px 16px 0;padding:10px 12px;border-left:4px solid var(--acc);background:light-dark(#fde8ef,#3a0d22);border-radius:6px;font-size:15px}
+.blk{padding:4px 16px 10px;border-bottom:1px solid var(--line)}
+.blk h3{font-size:13px;color:var(--mut);font-weight:600;margin:12px 0 4px}
+.blk p{margin:.35em 0}
+.res{font-size:17px}
+.tl{margin:4px 0;padding-left:18px}.tl li{margin:4px 0}
+dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 10px;margin:6px 0;font-size:15px}
+dt{color:var(--mut)}dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:3px 8px;border-radius:10px;border:1px solid var(--line)}
+.chip.ok{color:var(--ok);border-color:currentColor}.chip.no{color:var(--acc);border-color:currentColor}
+.mine label{display:block;font-size:13px;color:var(--mut);margin-top:8px}
+.mine input,.mine textarea{display:block;width:100%;margin-top:3px;font:16px/1.4 inherit;font-family:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.st{display:flex;gap:6px;flex-wrap:wrap}
+.st button,.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+.st button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.saved{font-size:12.5px;color:var(--mut);min-height:1em}
+.pn{display:flex;justify-content:space-between;padding:12px 16px}
+.pn a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nojs-hint{font-size:13px;color:var(--mut);margin:6px 4px}
+html.js .nojs-hint{display:none}
+html:not(.js) .card{display:none}html:not(.js) .card:target{display:block}
+html:not(.js) main:has(.card:target) #listview{display:none}
+html:not(.js) .mine .st,html:not(.js) .mine input,html:not(.js) .mine textarea{display:none}
+html:not(.js) .mine label{border-bottom:1px solid var(--line);padding:12px 0 2px}
+html:not(.js) .exp,html:not(.js) #out{display:none}
+html.js .card{display:none}
+html.js body.one .card.on{display:block}
+html.js body.one #listview{display:none}
+html.js body.one .top{position:static}html.js body.one #q,html.js body.one .chipsrow{display:none}
+.back{display:none;color:#fff;text-decoration:none;font-weight:600;min-height:40px;align-items:center}html.js body.one .back{display:flex}
+.tm small{font-size:12px;font-weight:600;color:var(--mut)}
+.gbl{display:block;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;min-height:44px}.gbl b{display:block;font-size:17px}.gbl span{font-size:14px;opacity:.9}
+.gb{background:light-dark(#f3f5fb,#111f45)}.en{color:var(--mut)}.mutd{font-size:13px;color:var(--mut)}
+.exp{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#out{width:100%;font:13px/1.4 ui-monospace,monospace;display:none;margin-top:8px}
+:root{--brand:#0b1f4b;--brand2:#e0115f}
+.top{padding-top:calc(14px + env(safe-area-inset-top))!important;background:var(--brand)!important}
+.ch{background:var(--brand)!important}.dc[aria-pressed=true],.gbl{background:var(--brand2)!important;border-color:var(--brand2)!important}
+#lock{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px max(6vw,20px) calc(24px + env(safe-area-inset-bottom));background:var(--brand);color:#fff}
+#lock h1{margin:0;font-size:32px;line-height:1.05}#lock p{margin:0;opacity:.85}
+#lock input[type=password]{font-size:17px;padding:13px 14px;border-radius:12px;border:0;width:100%}
+#lock button{min-height:50px;border:0;border-radius:12px;background:var(--brand2);color:#fff;font-size:17px;font-weight:600}
+#lock label.rm{display:flex;gap:10px;align-items:center;font-size:15px}#lock .err{color:#ffd0dc;min-height:1.2em}
+.ver{font-size:12px;color:var(--mut);text-align:center;margin:18px 0}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head><body>
+<div id="lock"><h1>FAST · Szanghaj 2026</h1><p>Karta dostawców na targi. Dane są zaszyfrowane.</p>
+<form id="lf"><input type="password" id="pw" placeholder="Hasło" autocomplete="current-password" aria-label="Hasło"></form>
+<label class="rm"><input type="checkbox" id="rm" checked> Zapamiętaj na tym telefonie</label>
+<button type="button" id="go">Otwórz</button><p class="err" id="err" aria-live="polite"></p></div>
+<header class="top" hidden id="top">
+<a class="back" href="#top">‹ Lista dostawców</a>
+<h1>Szanghaj 2026 <small>· 59 dostawców</small></h1>
+<input id="q" type="search" placeholder="Szukaj: nazwa, kod, grupa, stoisko" aria-label="Szukaj dostawcy" autocomplete="off">
+<div class="chipsrow" role="group" aria-label="Filtr dnia"><button type="button" class="dc" data-g="" aria-pressed="true">Wszystkie</button><button type="button" class="dc" data-g="Śr 02.12">Śr 2.12</button><button type="button" class="dc" data-g="Czw 03.12">Czw 3.12</button><button type="button" class="dc" data-g="Pt 04.12">Pt 4.12</button><button type="button" class="dc" data-g="do ustalenia">Bez terminu</button><button type="button" class="dc" data-g="mail">Poza planem</button><button type="button" class="dc" data-g="rez">Rezerwa</button></div>
+</header>
+<main hidden></main>
+<script>
+{
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open(pw){
+  const r=await fetch('data.enc.json',{cache:'no-cache'}).catch(()=>caches.match('data.enc.json'));
+  const E=await r.json();
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(E.salt),iterations:E.it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.iv)},k,b64(E.ct));
+  return [new TextDecoder().decode(pt),E.v];
+}
+const lock=document.getElementById('lock'),main=document.querySelector('main'),err=document.getElementById('err');
+async function go(pw,auto){
+  err.textContent='Otwieram…';
+  try{
+    const [h,v]=await open(pw);
+    if(document.getElementById('rm').checked||auto){try{localStorage.setItem('sh26-pw',pw)}catch(_){}}
+    main.innerHTML=h+'<p class="ver">Wersja danych: '+v+'</p>';main.hidden=false;document.querySelector('.top').hidden=false;lock.remove();init();
+  }catch(x){err.textContent=auto?'':'Złe hasło albo brak danych. Przy pierwszym uruchomieniu potrzebny jest internet.'}
+}
+document.getElementById('go').addEventListener('click',()=>go(document.getElementById('pw').value));
+document.getElementById('lf').addEventListener('submit',ev=>{ev.preventDefault();go(document.getElementById('pw').value)});
+let saved=null;try{saved=localStorage.getItem('sh26-pw')}catch(_){}
+if(saved)go(saved,true);else err.textContent='';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function init(){
+
+const KEY='sh26-notes-v1';
+let N={};
+try{N=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){N={}}
+let canSave=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(N));return true}catch(_){canSave=false;return false}};
+const body=document.body,q=document.getElementById('q');
+const cards=[...document.querySelectorAll('.card')];
+function route(){
+  const id=location.hash.slice(1);
+  const c=id&&id!=='top'?document.getElementById(id):null;
+  cards.forEach(x=>x.classList.toggle('on',x===c));
+  body.classList.toggle('one',!!(c&&c.classList.contains('card')));
+  window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),0);
+}
+addEventListener('hashchange',route);route();
+let g='';
+function filt(){
+  const t=q.value.trim().toLowerCase();
+  document.querySelectorAll('.day').forEach(s=>{
+    let n=0;
+    s.querySelectorAll('li').forEach(li=>{const ok=(!t||li.dataset.q.includes(t))&&(!g||s.dataset.g===g);li.hidden=!ok;if(ok)n++});
+    s.hidden=!n;
+  });
+}
+q.addEventListener('input',()=>{if(body.classList.contains('one'))location.hash='top';filt()});
+document.querySelectorAll('.dc').forEach(b=>b.addEventListener('click',()=>{
+  g=b.dataset.g;document.querySelectorAll('.dc').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if(body.classList.contains('one'))location.hash='top';filt();
+}));
+function dots(){document.querySelectorAll('[data-dot]').forEach(d=>{d.dataset.s=(N[d.dataset.dot]||{}).s||''})}
+document.querySelectorAll('.mine').forEach(m=>{
+  const code=m.dataset.code,o=N[code]||{},msg=m.querySelector('.saved');
+  const put=()=>{N[code]=o;const ok=save();msg.textContent=ok?'Zapisano na telefonie':'Nie da się zapisać w tym widoku – skopiuj tekst ręcznie';dots()};
+  m.querySelectorAll('[data-f]').forEach(f=>{f.value=o[f.dataset.f]||'';f.addEventListener('input',()=>{o[f.dataset.f]=f.value;put()})});
+  const bs=m.querySelectorAll('.st button');
+  const mark=()=>bs.forEach(b=>b.setAttribute('aria-pressed',(o.s||'')===b.dataset.v));
+  bs.forEach(b=>b.addEventListener('click',()=>{o.s=b.dataset.v;mark();put()}));mark();
+});
+dots();
+function table(sep){
+  const esc=v=>{v=String(v||'').replace(/\r?\n/g,' ');return sep===','?'"'+v.replace(/"/g,'""')+'"':v.replace(/\t/g,' ')};
+  const rows=[['Kod','Dostawca','Status','Rozmówca','Stanowisko','Odpowiedzi na 8 pytań','Ustalenia','Następny krok']];
+  cards.forEach(c=>{const m=c.querySelector('.mine');if(!m)return;const o=N[m.dataset.code];if(!o)return;
+    if(!(o.s||o.kto||o.stan||o.q8||o.ust||o.next))return;
+    rows.push([m.dataset.code,c.querySelector('h2').textContent,o.s,o.kto,o.stan,o.q8,o.ust,o.next])});
+  return {n:rows.length-1,t:rows.map(r=>r.map(esc).join(sep)).join('\n')};
+}
+const msg=document.getElementById('expmsg'),out=document.getElementById('out');
+document.getElementById('cp').addEventListener('click',async()=>{
+  const r=table('\t');out.value=r.t;
+  try{await navigator.clipboard.writeText(r.t);msg.textContent='Skopiowano '+r.n+' dostawców – wklej w Excelu.'}
+  catch(_){out.style.display='block';out.select();msg.textContent='Schowek zablokowany – zaznacz tekst poniżej i skopiuj ręcznie.'}
+});
+document.getElementById('dlb').addEventListener('click',()=>{
+  const r=table(',');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+r.t],{type:'text/csv'}));a.download='notatki_szanghaj_2026.csv';document.body.appendChild(a);a.click();a.remove();msg.textContent='Plik CSV: '+r.n+' dostawców. Jeśli nic się nie pobrało, użyj „Kopiuj”.'}
+  catch(_){msg.textContent='Pobieranie zablokowane – użyj „Kopiuj”.'}
+});
+
+}
+}
+</script></body></html>
