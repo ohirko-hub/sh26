@@ -44,6 +44,12 @@ Kopia bezpieczeństwa poprzedniej wersji: `SH26_v17_KOPIA_BEZPIECZENSTWA.zip`.
 - Telefon w pionie, slajd 13: polskie tłumaczenia pojedynczych punktów są ukryte (zostają nagłówki PL), inaczej tekst byłby za mały.
 - Bilet: QR podmieniony na ten z maila organizatora. Porównanie modułów kodu wyszło identyczne z poprzednim, więc kod jest ten sam.
 
+
+## Poprawka v18c (28.11, uwagi z iPhone'a)
+- Slajd 10: zamiast tekstu w kartach są paski porównania „auto osobowe” (szare) i „LCV” (różowe) dla przebiegu, czasu pracy i obciążenia. Etykiety „up to 4×” i „up to 8×” to proste wyliczenie z danych V3: 80k/20k km oraz 16/2 h.
+- Slajd 11: dwa panele, DZIŚ (9 500 m², 12 000 miejsc paletowych, 1 000+ wysyłek dziennie, 24 h dostawa) i 2027 (20 000 m², ×2). 12 000 miejsc to stan dzisiejszy, tak jak w V3 („pallet spaces today”). Liczby miejsc paletowych po 2027 nie ma w danych, więc jej nie podałem.
+- Slajd 12: karta przychodów z dynamiką: mini wykres 2024 $58M → 2025 $70M → 2026 plan $84M → „$100M soon” (przerywany słupek), +20% r/r (84/70). Wartość „$100M soon” podał Andrzej, nie ma jej w V3.
+
 ## Kontrola poufności trybu prezentacji
 - Przeszukałem tekst wszystkich 17 slajdów. Nie ma w nich nazw dostawców, cen zakupu, odpowiedzi, notatek, rabatów, danych z Frankfurtu ani wytycznych dla zespołu. Słowo „price” występuje tylko w haśle „durability over the lowest price”.
 - Pełny ekran zakrywa całą aplikację. Zamknięcie lub zmiana zakładki wyłącza pełny ekran i odtwarzanie.
