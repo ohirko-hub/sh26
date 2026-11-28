@@ -785,10 +785,10 @@ body{font-family:var(--f-font)!important}
 .s3 .mini{display:flex;align-items:flex-end;gap:clamp(6px,1.2cqw,16px);height:clamp(80px,19cqh,170px)}
 .s3 .mc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
 .s3 .mc i{display:block;height:var(--h);background:#E609594D;border-radius:3px 3px 0 0;transform-origin:bottom}
-.s3 .mc.p i{background:var(--f-pink)}
-.s3 .mc.f i{background:transparent;border:2px dashed var(--f-yellow);border-bottom:0}
+.s3 .mc.cur i{background:var(--f-pink)}
+.s3 .mc.fut i{background:transparent;border:2px dashed var(--f-yellow);border-bottom:0}
 .s3 .mc span{font-weight:700;font-size:clamp(10px,min(1.15cqw,2.1cqh),16px);margin-bottom:.25em}
-.s3 .mc.f span,.s3 .mc.f em{color:var(--f-yellow)}
+.s3 .mc.fut span,.s3 .mc.fut em{color:var(--f-yellow)}
 .s3 .mc em{font-style:normal;color:var(--f-muted);font-size:clamp(9.5px,min(1.05cqw,1.9cqh),14px);margin-top:.3em}
 .s3.on .mc i{animation:f3gy .45s ease-out both;animation-delay:calc(var(--i,0) * 90ms + 200ms)}
 @container (max-aspect-ratio: 1/1){
@@ -808,6 +808,11 @@ body{font-family:var(--f-font)!important}
 @container (min-aspect-ratio: 1/1){.s3 .whk{grid-template-columns:repeat(3,minmax(0,1fr))}.s3 .whc img{height:clamp(70px,20cqh,220px)}}
 @container (max-aspect-ratio: 1/1) and (max-width: 560px){.s3 .whq{grid-template-columns:1fr 1fr;gap:8px}.s3 .wha{display:none}.s3 .whk{grid-template-columns:1fr;gap:6px}.s3 .whc img{height:13cqh}.s3 .whq .big{font-size:24px}}
 .s3 .whq{flex:none;min-height:auto}
+
+.s3 .mt{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;position:relative}
+.s3 .mt{padding-top:1.7em;box-sizing:border-box}.s3 .mt i{flex:none;height:var(--h);position:relative}.s3 .mt i span{font-style:normal;position:absolute;left:0;right:0;bottom:100%;margin:0 0 .25em;text-align:center;white-space:nowrap}
+.s3 .mc{height:100%;justify-content:stretch}
+.s3 .mc.fut i{border-bottom:2px dashed var(--f-yellow)}
 :root{--brand:#0b1f4b;--brand2:#e0115f}
 .top{padding-top:calc(14px + env(safe-area-inset-top))!important;background:var(--brand)!important}
 .ch{background:var(--brand)!important}.dc[aria-pressed=true],.gbl{background:var(--brand2)!important;border-color:var(--brand2)!important}
