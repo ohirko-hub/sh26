@@ -13,7 +13,7 @@ Kopia bezpieczeństwa poprzedniej wersji: `SH26_v17_KOPIA_BEZPIECZENSTWA.zip`.
 - Układy:
   - laptop / iPad poziomo: panorama, bez przewijania;
   - iPad pionowo: osobny układ z większym tekstem;
-  - iPhone pionowo i poziomo: układ jednokolumnowy lub zwarty, dłuższe slajdy przewija się w dół (bez zmniejszania tekstu do nieczytelności).
+  - iPhone pionowo i poziomo: układ jednokolumnowy lub zwarty, (zastąpione w v18b – bez przewijania).
 - Sterowanie:
   - przesuwanie palcem, strzałki, spacja, PageUp/PageDown, Home/End, Esc (zamyka pełny ekran);
   - po obrocie urządzenia zostaje ten sam slajd;
@@ -32,6 +32,17 @@ Kopia bezpieczeństwa poprzedniej wersji: `SH26_v17_KOPIA_BEZPIECZENSTWA.zip`.
 - Dane dostawców, harmonogram, notatki, mapy hal, bilet, szyfrowanie (AES-GCM, PBKDF2) i hasło.
 - Klucze zapisu (`sh26-notes-v1`, `sh26-photos`, `sh26-pw`). Notatki, zdjęcia i nagrania z poprzedniej wersji zostają.
 - Pliki PDF HQ, PDF Compact i PPTX V3 w zakładce „Pliki” są te same co w v17.
+
+
+## Poprawka v18b (28.11, po uwagach Andrzeja)
+- Prezentacja w aplikacji to osobna rzecz niż PDF/PPTX. Styl jest z V3, ale treść jest ułożona pod ekran, z animacjami.
+- Każdy slajd mieści się na ekranie bez przewijania: iPhone pion i poziom, iPad, laptop. Jeśli treść się nie mieści, slajd jest automatycznie lekko pomniejszany (zmierzone minimum: 0,64 na iPhonie poziomo przy slajdzie 7, w pionie co najmniej 0,76).
+- Nad prezentacją są duże przyciski „⛶ Pełny ekran” i „▶ Odtwórz całość”. Pasek sterowania jest dopasowany do iPhone'a.
+- Slajd 5: animowana mapa jak w v17 – zbliżenie na Kraków, potem Europa, potem Ameryka Łacińska, z liniami dostaw. Kolory V3: Europa różowa, LATAM żółta, Polska biała. Legenda jest klikalna.
+- Slajd 8: wykres słupkowy pokrycia dla każdego kraju (2026 / 2027 / 2028 / cel 2030) z animacją, liczniki 91%→98% i 29%→95%.
+- Liczniki na $84M i +133%.
+- Telefon w pionie, slajd 13: polskie tłumaczenia pojedynczych punktów są ukryte (zostają nagłówki PL), inaczej tekst byłby za mały.
+- Bilet: QR podmieniony na ten z maila organizatora. Porównanie modułów kodu wyszło identyczne z poprzednim, więc kod jest ten sam.
 
 ## Kontrola poufności trybu prezentacji
 - Przeszukałem tekst wszystkich 17 slajdów. Nie ma w nich nazw dostawców, cen zakupu, odpowiedzi, notatek, rabatów, danych z Frankfurtu ani wytycznych dla zespołu. Słowo „price” występuje tylko w haśle „durability over the lowest price”.
@@ -52,8 +63,7 @@ Zaliczone:
 
 Wyniki pomiarów:
 - laptop i iPad poziomo: żaden slajd nie wymaga przewijania (slajd 12 – 1 px różnicy, niewidoczne);
-- iPad pionowo: przewijanie na slajdach 7, 10, 11, 13, 14, 16;
-- iPhone: przewijanie na większości slajdów treściowych (świadome rozwiązanie zamiast zmniejszania tekstu).
+- v18b: przewijania nie ma na żadnym slajdzie (patrz wyżej).
 
 ## Ograniczenia, które zostają
 - Nie testowałem na fizycznym iPhonie ani iPadzie: Safari, dyktafon, aparat, udostępnianie, eksport ZIP, bilet, praca offline w Chinach. Trzeba to sprawdzić u siebie przed wylotem.
