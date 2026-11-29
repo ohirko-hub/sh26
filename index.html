@@ -891,6 +891,30 @@ body{font-family:var(--f-font)!important}
 .wxl{margin:6px 0 10px;padding-left:20px;font-size:14px}.wxl li{margin:4px 0}.wxl time{color:#07C160;font-weight:700;margin-right:4px}
 .wxn{display:block;font-size:13px;color:var(--mut)}.wxn textarea{width:100%;margin-top:4px}
 .wxt{margin:4px 0 2px}.wxt>summary{cursor:pointer;color:var(--acc,#4fa3ff);font-size:.9em}.wxt>div{white-space:pre-wrap;font-size:.92em;line-height:1.45;background:var(--card,rgba(255,255,255,.04));border-radius:8px;padding:8px 10px;margin-top:6px;user-select:text;-webkit-user-select:text}
+
+.xm .xmq input{width:100%;box-sizing:border-box;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.xsug{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.xsug button{min-height:34px;padding:0 10px;border-radius:17px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px}
+.xr{display:grid;gap:6px;margin:6px 0}.xr .xrh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:6px 0 2px}.xr .xrh b{font-size:15px}.xr .xrh small{color:var(--mut)}
+.xr .xg{display:flex;flex-wrap:wrap;gap:6px}.xr .xg button{min-height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--pan,transparent);color:var(--ink);font-weight:600;font-size:13px}.xr .xg button.on{background:#E60959;border-color:#E60959;color:#fff}
+.xr .xi{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--pan,transparent);color:var(--ink);font-size:14px;width:100%}
+.xr .xi small{color:var(--mut);font-size:12px}.xr .xi em{font-style:normal;font-weight:700;color:#E60959;white-space:nowrap;align-self:center}.xr .xi.me{border-color:#E60959}.xr .xi.me small b{color:#E60959}
+.xr .xmore{min-height:40px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--ink)}
+.xh{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.xh button{min-height:38px;min-width:46px;padding:0 9px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:14px}
+.xh button small{font-weight:700;color:#fff;background:#E60959;border-radius:8px;padding:0 5px;margin-left:4px;font-size:11px}.xh button.on{background:#0D1934;border-color:#0D1934;color:#fff}
+.xbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}.xbar b{font-size:15px}.xbar button{min-width:44px;min-height:40px;margin-left:6px;border-radius:9px;border:1px solid var(--line);background:var(--pan,transparent);color:var(--ink);font-size:20px}
+.xvp{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f4f6f9;height:min(68vh,640px);touch-action:none;user-select:none;-webkit-user-select:none}
+#xsvg{width:100%;height:100%;display:block}
+#xbg .e{fill:#fff;stroke:#c9d1dc;stroke-width:3}#xbg .w{fill:#dde3ea}#xbg .w2{fill:#c7cfd9}#xbg .a{opacity:.85}
+#xbo rect,#xbo polygon{fill:#fff;stroke:#9aa7b8;stroke-width:1.2;vector-effect:non-scaling-stroke}
+#xbo .hit{fill:#ffd2e2;stroke:#E60959;stroke-width:2}#xbo .me{fill:#fde68a;stroke:#b45309;stroke-width:2}#xbo .me.hit{fill:#E60959}
+#xbo .sel{fill:#E60959;stroke:#7a0530;stroke-width:3}
+#xtx text{font:600 11px system-ui,sans-serif;fill:#5b6b80;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+#xtx text.z{font-size:34px;fill:#fff;font-weight:700;paint-order:stroke;stroke:#00000044;stroke-width:3}
+#xtx text.mt{font-size:13px;fill:#7a0530;font-weight:800}
+#xtx text.st{fill:#fff;font-weight:800}
+.xvp.far #xtx text.bn{display:none}
+.xs{margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--pan,transparent)}.xs b{font-size:16px}.xs ul{margin:6px 0 0;padding-left:18px}.xs li{margin:3px 0}.xs a{color:#E60959;font-weight:700}
+.xs .xsm{color:var(--mut);font-size:13px;margin-top:4px}
 :root{--brand:#0b1f4b;--brand2:#e0115f}
 .top{padding-top:calc(14px + env(safe-area-inset-top))!important;background:var(--brand)!important}
 .ch{background:var(--brand)!important}.dc[aria-pressed=true],.gbl{background:var(--brand2)!important;border-color:var(--brand2)!important}
@@ -986,88 +1010,90 @@ document.querySelectorAll('.mine').forEach(m=>{
 document.querySelectorAll('.stk .st button').forEach(b=>b.addEventListener('click',()=>{const code=b.closest('.card').dataset.code;const o=(N[code]=N[code]||{});o.s=b.dataset.v;save();markStatus(code);dots()}));
 document.querySelectorAll('.card[data-code]').forEach(c=>markStatus(c.dataset.code));
 dots();
-const MD=JSON.parse(document.getElementById('mapdata').textContent);
-const GOLDS=new Set([...document.querySelectorAll('.card[data-gold="1"]')].map(c=>c.dataset.code));
-const hallKey=h=>{h=String(h||'').trim();return h==='3.1'?'3':h};
-const lev=h=>/\.2$/.test(h)?'l2':'l1';
-const sup=[...document.querySelectorAll('.card[data-code]:not([data-copy])')].map(c=>({c:c.dataset.code,n:c.dataset.name,h:hallKey(c.dataset.hall),s:c.dataset.stand,w:c.dataset.when,id:c.id,k:c.dataset.kind}));
-const supBy={};sup.forEach(x=>supBy[x.c]=x);
-const byHall={};sup.forEach(x=>{if(x.h)(byHall[x.h]=byHall[x.h]||[]).push(x)});
-const esc=v=>String(v||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const KN={plan:'',mail:'poza planem',rez:'rezerwa'};
-const mlist=document.getElementById('mlist'),mres=document.getElementById('mres'),mq=document.getElementById('mq');
-const hv=document.getElementById('hv'),vp=document.getElementById('vp'),ly=document.getElementById('ly'),img=document.getElementById('hvimg'),bs=document.getElementById('bs'),hvt=document.getElementById('hvt'),hch=document.getElementById('hchips');
-function shortWhen(x){if(!x||!x.w)return 'rezerwa';if(x.k==='rez')return 'rezerwa';const m=String(x.w).match(/^(Śr|Czw|Pt)\S*\s+\S+(?:\s*·\s*(.+))?/);if(!m)return x.k==='mail'?'mail':String(x.w).slice(0,12);const t=m[2]||'';return m[1]+(t&&!/bez/.test(t)?' '+t:'')}
-let curH='',S=1,TX=0,TY=0,S0=1,W=1,Hh=1,moved=false;
-function apply(){ly.style.transform='translate('+TX+'px,'+TY+'px) scale('+S+')';ly.style.setProperty('--s',S);vp.classList.toggle('far',S<S0*2.2)}
-function clamp(){const vw=vp.clientWidth,vh=vp.clientHeight;S=Math.min(Math.max(S,S0),S0*10);
-  const w=W*S,h=Hh*S;TX=w<=vw?(vw-w)/2:Math.min(0,Math.max(vw-w,TX));TY=h<=vh?(vh-h)/2:Math.min(0,Math.max(vh-h,TY))}
-function fit(){S0=Math.min(vp.clientWidth/W,vp.clientHeight/Hh);S=S0;TX=0;TY=0;clamp();apply()}
-function zoomAt(f,cx,cy){const ns=Math.min(Math.max(S*f,S0),S0*10);TX=cx-(cx-TX)*ns/S;TY=cy-(cy-TY)*ns/S;S=ns;clamp();apply()}
-function zoomTo(x,y,s){ly.classList.add('anim');S=s;TX=vp.clientWidth/2-x*S;TY=vp.clientHeight/2-y*S;clamp();apply();setTimeout(()=>ly.classList.remove('anim'),400)}
-const P=new Map();let last=null;
-vp.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;last=null;try{vp.setPointerCapture(e.pointerId)}catch(_){}});
-vp.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId),r=vp.getBoundingClientRect();
-  if(P.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;TX+=dx;TY+=dy;clamp();apply()}
-  P.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(P.size===2){const [a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top;
-    if(last){zoomAt(d/last.d,mx,my);TX+=mx-last.mx;TY+=my-last.my;clamp();apply()}last={d,mx,my};moved=true}});
-const up=e=>{const wasTap=!moved&&P.size===1;P.delete(e.pointerId);if(P.size<2)last=null;
-  if(wasTap&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY);const fr=el&&el.closest&&el.closest('.fr');
-    if(fr){const x=supBy[fr.dataset.c];if(x&&x.id){location.hash=x.id}}}};
-vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
-vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
-vp.addEventListener('dblclick',e=>{const r=vp.getBoundingClientRect();zoomAt(2,e.clientX-r.left,e.clientY-r.top)});
-document.getElementById('zin').addEventListener('click',()=>zoomAt(1.6,vp.clientWidth/2,vp.clientHeight/2));
-document.getElementById('zout').addEventListener('click',()=>zoomAt(1/1.6,vp.clientWidth/2,vp.clientHeight/2));
-document.getElementById('zfit').addEventListener('click',fit);
-addEventListener('resize',()=>{if(curH)fit()});
-function sheet(b){const x=supBy[b.c]||{n:b.c,w:'',id:''};
-  bs.innerHTML='<b>'+esc(x.n)+'</b><p>'+esc(b.c)+' · hala '+esc(b.h)+' · stoisko '+esc(b.st)+(x.w?' · '+esc(x.w):'')+'</p>'+(b.n?'<p class="warn">'+esc(b.n)+'</p>':'')+(x.id?'<a href="#'+esc(x.id)+'">Karta dostawcy ›</a>':'');bs.hidden=false}
-function openHall(h,focus){curH=h;const m=MD.halls[h];if(!m)return;W=m.w;Hh=m.h;hv.hidden=false;hvt.textContent='Hala '+h;bs.hidden=true;
-  hch.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h));
-  ly.style.width=W+'px';ly.style.height=Hh+'px';ly.querySelectorAll('.fr').forEach(f=>f.remove());
-  MD.booths.filter(b=>b.h===h).forEach(b=>{const f=document.createElement('button');f.type='button';f.className='fr'+(b.s==='ok'?'':' w')+(GOLDS.has(b.c)?' gold':'');f.dataset.s=(N[b.c]||{}).s||'';f.dataset.c=b.c;f.dataset.st=b.st;
-    f.style.left=b.r[0]+'px';f.style.top=b.r[1]+'px';f.style.width=(b.r[2]-b.r[0])+'px';f.style.height=(b.r[3]-b.r[1])+'px';
-    const sx=supBy[b.c]||{};f.innerHTML='<span><i>'+(GOLDS.has(b.c)?'★ ':'')+esc(shortWhen(sx))+'</i><b> · '+esc(b.c)+'</b></span>';f.setAttribute('aria-label',((supBy[b.c]||{}).n||b.c)+', stoisko '+b.st);
-    f.addEventListener('click',ev=>{if(moved){ev.preventDefault();return}const x=supBy[b.c];if(x&&x.id)location.hash=x.id});ly.appendChild(f)});
-  const go=()=>{fit();if(focus){const f=ly.querySelector('.fr[data-c="'+CSS.escape(focus.c)+'"][data-st="'+CSS.escape(focus.st)+'"]')||ly.querySelector('.fr[data-c="'+CSS.escape(focus.c)+'"]');
-    if(f){f.classList.add('sel');const b=MD.booths.find(z=>z.c===focus.c&&z.h===h);sheet(b);setTimeout(()=>zoomTo((b.r[0]+b.r[2])/2,(b.r[1]+b.r[3])/2,S0*4),60)}}};
-  if(img.getAttribute('src')!==m.src){img.onload=go;img.src=m.src}else go();
-  hv.scrollIntoView({block:'start',behavior:'smooth'});
+function xmapInit(opt){
+  opt=opt||{};const MINE=opt.mine||[];const goCard=opt.goCard||(()=>{});
+  const PL={"łożyska": ["bearing", "hub bearing"], "piasty": ["wheel hub", "hub bearing"], "felgi": ["rim", "alloy wheel", "steel wheel"], "koła": ["wheel", "rim"], "klocki hamulcowe": ["brake pad"], "tarcze hamulcowe": ["brake disc"], "bębny hamulcowe": ["brake drum"], "szczęki hamulcowe": ["brake shoe"], "zaciski hamulcowe": ["brake caliper"], "hamulce": ["brake", "brake pad", "brake disc"], "amortyzatory": ["shock absorber", "strut"], "sprężyny": ["coil spring", "spring"], "resory": ["leaf spring"], "miechy pneumatyczne": ["air spring", "air suspension"], "zawieszenie": ["suspension", "control arm", "ball joint"], "wahacze": ["control arm"], "sworznie": ["ball joint"], "drążki kierownicze": ["tie rod"], "końcówki drążków": ["tie rod"], "łączniki stabilizatora": ["stabilizer link"], "tuleje": ["bushing"], "poduszki silnika": ["engine mount"], "metaloguma": ["rubber metal", "bushing", "engine mount"], "przeguby": ["CV joint"], "półosie": ["drive shaft", "CV joint"], "wały napędowe": ["propeller shaft"], "sprzęgła": ["clutch"], "koła zamachowe": ["flywheel"], "filtry": ["filter", "oil filter", "air filter", "fuel filter", "cabin filter"], "filtry oleju": ["oil filter"], "filtry powietrza": ["air filter"], "filtry paliwa": ["fuel filter"], "filtry kabinowe": ["cabin filter"], "chłodnice": ["radiator", "intercooler"], "pompy wody": ["water pump"], "termostaty": ["thermostat"], "wentylatory": ["cooling fan"], "sprężarki klimatyzacji": ["AC compressor"], "kompresory klimatyzacji": ["AC compressor"], "skraplacze": ["condenser"], "parowniki": ["evaporator"], "klimatyzacja": ["AC compressor", "condenser", "evaporator"], "paski rozrządu": ["timing belt"], "łańcuchy rozrządu": ["timing chain"], "rozrząd": ["timing belt", "timing chain", "tensioner"], "napinacze": ["tensioner"], "koła pasowe": ["pulley"], "paski klinowe": ["V-belt"], "alternatory": ["alternator"], "rozruszniki": ["starter"], "cewki zapłonowe": ["ignition coil"], "świece zapłonowe": ["spark plug"], "świece żarowe": ["glow plug"], "sondy lambda": ["oxygen sensor"], "czujniki abs": ["ABS sensor"], "czujniki": ["sensor"], "wtryskiwacze": ["injector"], "pompy paliwa": ["fuel pump"], "turbosprężarki": ["turbocharger"], "turbiny": ["turbocharger"], "uszczelki": ["gasket", "seal"], "simmeringi": ["oil seal"], "tłoki": ["piston"], "zawory": ["engine valve", "valve"], "wałki rozrządu": ["camshaft"], "wały korbowe": ["crankshaft"], "głowice": ["cylinder head"], "maglownice": ["steering rack"], "przekładnie kierownicze": ["steering rack"], "pompy wspomagania": ["power steering pump"], "kolumny kierownicze": ["steering column"], "układ kierowniczy": ["steering"], "wycieraczki": ["wiper"], "reflektory": ["headlamp"], "lampy": ["headlamp", "tail lamp", "lamp"], "oświetlenie led": ["LED"], "lusterka": ["mirror"], "zderzaki": ["bumper"], "karoseria": ["body parts", "bumper"], "blacharka": ["body parts"], "linki": ["control cable", "cable"], "przewody": ["hose", "cable"], "węże": ["hose"], "akumulatory": ["battery"], "opony": ["tyre"], "oleje": ["lubricant"], "smary": ["lubricant"], "dpf": ["DPF"], "katalizatory": ["catalytic converter"], "układ wydechowy": ["exhaust"], "wydech": ["exhaust"], "egr": ["EGR"], "śruby kół": ["wheel bolt"], "osie": ["axle"], "skrzynie biegów": ["gearbox", "transmission"], "zamki": ["door lock"], "podnośniki szyb": ["window regulator"], "klaksony": ["horn"], "przekaźniki": ["relay"], "przełączniki": ["switch"], "podnośniki": ["lift"], "diagnostyka": ["diagnostic"], "narzędzia": ["tools"], "czujniki ciśnienia opon": ["TPMS"], "geometria": ["wheel alignment"], "myjnie": ["car wash"], "lakiery": ["paint"], "auta elektryczne": ["electric vehicle"], "ładowarki": ["charging"], "silniki elektryczne": ["motor"], "pompy": ["pump"], "koła zębate": ["gear"], "złącza": ["connector"], "wiązki elektryczne": ["wire harness"], "elementy złączne": ["fastener"], "śruby": ["fastener", "wheel bolt"]};
+  const $=id=>document.getElementById(id);
+  const q=$('xq'),res=$('xr'),hc=$('xh'),v=$('xv'),vp=$('xvp'),svg=$('xsvg'),gbg=$('xbg'),gbo=$('xbo'),gtx=$('xtx'),tt=$('xt'),sh=$('xs'),info=$('xinfo'),sug=$('xsug');
+  if(!q)return null;
+  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const nz=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9.]+/g,' ').trim();
+  const NS='http://www.w3.org/2000/svg';
+  let D=null,BOOTH={},cur='',VB=[0,0,1,1],V=[0,0,1,1],hits=new Map(),selKey='';
+  const mineBy={};MINE.forEach(m=>{if(m.h&&m.s)(mineBy[m.h+'|'+m.s.toUpperCase()]=mineBy[m.h+'|'+m.s.toUpperCase()]||[]).push(m)});
+  const ORDER=['1.1','1.2','2.1','2.2','3','4.1','5.1','5.2','6.1','6.2','7.1','7.2','8.1','8.2','EH','NH'];
+  function setV(){svg.setAttribute('viewBox',V.join(' '));vp.classList.toggle('far',V[2]>VB[2]*0.45)}
+  function fit(){const r=vp.getBoundingClientRect(),ar=r.width/Math.max(1,r.height);let [x,y,w,h]=VB;if(w/h>ar){const nh=w/ar;y-=(nh-h)/2;h=nh}else{const nw=h*ar;x-=(nw-w)/2;w=nw}V=[x,y,w,h];setV()}
+  function zoomAt(f,cx,cy){const r=vp.getBoundingClientRect();const px=V[0]+(cx/r.width)*V[2],py=V[1]+(cy/r.height)*V[3];let nw=Math.min(Math.max(V[2]/f,VB[2]/12),VB[2]*1.6),nh=nw*V[3]/V[2];V=[px-(cx/r.width)*nw,py-(cy/r.height)*nh,nw,nh];setV()}
+  function center(x,y,w){const r=vp.getBoundingClientRect(),ar=r.width/Math.max(1,r.height);const nh=w/ar;V=[x-w/2,y-nh/2,w,nh];setV()}
+  const P=new Map();let last=null,moved=false;
+  vp.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;last=null;try{vp.setPointerCapture(e.pointerId)}catch(_){}});
+  vp.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId),r=vp.getBoundingClientRect();
+    if(P.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;V[0]-=dx*V[2]/r.width;V[1]-=dy*V[3]/r.height;setV()}
+    P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===2){const [a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top;if(last){zoomAt(d/last.d,mx,my);V[0]-=(mx-last.mx)*V[2]/r.width;V[1]-=(my-last.my)*V[3]/r.height;setV()}last={d,mx,my};moved=true}});
+  const up=e=>{const tap=!moved&&P.size===1;P.delete(e.pointerId);if(P.size<2)last=null;if(tap&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY);const b=el&&el.closest&&el.closest('[data-bn]');if(b)booth(b.dataset.bn,true)}};
+  vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
+  vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoomAt(e.deltaY<0?1.25:0.8,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  $('xp').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(1.6,r.width/2,r.height/2)};$('xm').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(1/1.6,r.width/2,r.height/2)};$('xf').onclick=fit;
+  addEventListener('resize',()=>{if(cur)fit()});
+  function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+  function draw(h){const L=D.L[h];cur=h;VB=L.vb;gbg.innerHTML='';gbo.innerHTML='';gtx.innerHTML='';
+    L.bg.forEach(([c,s,f])=>{let n;const k=s[0],d=s.slice(1);if(k==='p')n=el('path',{d});else if(k==='g')n=el('polygon',{points:d});else{const [x,y,w,hh]=d.split(' ');n=el('rect',{x,y,width:w,height:hh})}
+      if(c==='e')n.setAttribute('class','e');else if(c==='a'){n.setAttribute('class','a');if(/^#/.test(f))n.setAttribute('fill',f)}else n.setAttribute('class',f==='#d1d1d1'?'w2':'w');gbg.appendChild(n)});
+    L.b.forEach(b=>{const bn=b[0];let n;if(b.length===5)n=el('rect',{x:b[1],y:b[2],width:b[3],height:b[4]});else n=el('polygon',{points:b[1]});n.dataset.bn=bn;
+      const k=h+'|'+bn.toUpperCase();let cl=[];if(mineBy[k])cl.push('me');if(hits.has(k))cl.push('hit');if(k===selKey)cl.push('sel');if(cl.length)n.setAttribute('class',cl.join(' '));gbo.appendChild(n);
+      const bb=BOOTH[k];if(b.length===5){const tx=el('text',{x:b[1]+b[3]/2,y:b[2]+b[4]/2,class:(mineBy[k]?'bn mt':'bn')+(k===selKey?' st':'')});tx.dataset.bn=bn;tx.textContent=mineBy[k]?mineBy[k].map(m=>m.c).join('/'):bn;gtx.appendChild(tx)}});
+    L.t.forEach(([s,x,y])=>{const tx=el('text',{x,y,class:'z'});tx.textContent=s;gtx.appendChild(tx)});
+    hc.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.h===h));
+    {const w=vp.clientWidth||340;vp.style.height=Math.round(Math.min(innerHeight*0.68,Math.max(320,w*VB[3]/VB[2]*1.25)))+'px'}
+    const nh=[...hits.keys()].filter(k=>k.startsWith(h+'|')).length;tt.textContent='Hala '+h+(nh?' · trafień: '+nh:'');v.hidden=false;fit()}
+  function boothRect(h,bn){const L=D.L[h];if(!L)return null;const b=L.b.find(z=>z[0].toUpperCase()===bn.toUpperCase());if(!b)return null;if(b.length===5)return [b[1],b[2],b[3],b[4]];const p=b[1].split(' ').map(Number);const xs=p.filter((_,i)=>i%2===0),ys=p.filter((_,i)=>i%2);return [Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)]}
+  function booth(bn,fromTap){const k=cur+'|'+bn.toUpperCase();selKey=k;gbo.querySelectorAll('.sel').forEach(n=>n.classList.remove('sel'));const n=[...gbo.children].find(z=>z.dataset.bn===bn);if(n)n.classList.add('sel');gtx.querySelectorAll('.st').forEach(z=>z.classList.remove('st'));const tn=[...gtx.children].find(z=>z.dataset.bn===bn);if(tn)tn.classList.add('st');
+    const ex=(BOOTH[k]||[]).map(i=>D.E[i][0]);const mine=mineBy[k]||[];
+    sh.innerHTML='<b>Hala '+esc(cur)+' · stoisko '+esc(bn)+'</b>'+(mine.length?'<ul>'+mine.map(m=>'<li><a href="#" data-card="'+esc(m.id)+'">'+esc(m.c)+' '+esc(m.n)+'</a>'+(m.w?' · '+esc(m.w):'')+'</li>').join('')+'</ul>':'')+(ex.length?'<ul>'+ex.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':(mine.length?'':'<p class="xsm">Brak wystawcy w danych organizatora (stoisko wolne albo zarezerwowane).</p>'));sh.hidden=false;
+    sh.querySelectorAll('[data-card]').forEach(a=>a.onclick=ev=>{ev.preventDefault();goCard(a.dataset.card)})}
+  function show(h,bn){if(!D.L[h]){sh.innerHTML='<b>Hala '+esc(h)+(bn?' · '+esc(bn):'')+'</b><p class="xsm">Organizator nie udostępnił planu tej hali (hale MM to pawilony zewnętrzne).</p>';sh.hidden=false;v.hidden=true;return}v.hidden=false;if(cur!==h)draw(h);if(bn){const r=boothRect(h,bn);if(r){booth(bn);center(r[0]+r[2]/2,r[1]+r[3]/2,Math.max(VB[2]/7,r[2]*6))}}v.scrollIntoView({behavior:'smooth',block:'start'})}
+  function setHits(list){hits=new Map();list.forEach(([i])=>D.E[i][1].forEach(([h,b])=>hits.set(h+'|'+String(b).toUpperCase(),i)));const cnt={};hits.forEach((_,k)=>{const h=k.split('|')[0];cnt[h]=(cnt[h]||0)+1});
+    hc.querySelectorAll('button').forEach(b=>{const n=cnt[b.dataset.h];b.innerHTML=esc(b.dataset.h)+(n?'<small>'+n+'</small>':'')});if(cur)draw(cur);return cnt}
+  const FLAG=['w nazwie','słowo kluczowe','w opisie',''];
+  function render(title,list,note){const cnt=setHits(list);const hs=Object.keys(cnt).filter(h=>D.L[h]).sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));const nomap=list.filter(([i])=>{const s=D.E[i][1];return !s.length||s.every(([h])=>!D.L[h])}).length;
+    let html='<div class="xrh"><b>'+esc(title)+'</b><small>'+list.length+' firm'+(note?' · '+esc(note):'')+'</small></div>';
+    if(hs.length>=1)html+=(nomap?'<p class="xsm" style="margin:2px 0 6px;color:var(--mut);font-size:13px">'+nomap+' firm bez planu (hale MM, brak stoiska) – są niżej na liście.</p>':'')+'<div class="xg">'+hs.map(h=>'<button type="button" data-h="'+esc(h)+'">'+esc(h)+' · '+cnt[h]+'</button>').join('')+'</div>';
+    res.innerHTML=html;let shown=0;const box=document.createElement('div');box.style.display='grid';box.style.gap='6px';res.appendChild(box);
+    const more=()=>{list.slice(shown,shown+30).forEach(([i,f])=>{const e=D.E[i];const st=e[1];const b=document.createElement('button');b.type='button';b.className='xi';const mn=st.map(([h,s])=>mineBy[h+'|'+String(s).toUpperCase()]).filter(Boolean).flat();if(mn.length)b.classList.add('me');
+      b.innerHTML='<span>'+esc(e[0])+'</span><em>'+(st.length?esc(st.map(([h,s])=>h+' '+s).slice(0,2).join(', ')):'brak stoiska')+'</em><small>'+(mn.length?'<b>'+esc(mn.map(m=>m.c).join(', '))+' – Twój dostawca</b> · ':'')+(f!=null&&FLAG[f]?esc(FLAG[f]):'')+(st.length>2?' · +'+(st.length-2)+' stoisk':'')+'</small>';
+      b.onclick=()=>{if(st.length)show(st[0][0],st[0][1])};box.appendChild(b)});shown+=30;mb.hidden=shown>=list.length;mb.textContent='Pokaż więcej ('+(list.length-shown)+')'};
+    const mb=document.createElement('button');mb.type='button';mb.className='xmore';mb.onclick=more;res.appendChild(mb);more();
+    res.querySelectorAll('.xg button').forEach(b=>b.onclick=()=>{res.querySelectorAll('.xg button').forEach(x=>x.classList.toggle('on',x===b));show(b.dataset.h)});
+    if(hs.length===1&&list.length===1){const st=D.E[list[0][0]][1];if(st.length)show(st[0][0],st[0][1])}}
+  const PLK=Object.keys(PL).map(k=>[k,nz(k)]);
+  function cats(t){const n=nz(t);if(n.length<3)return null;
+    const pl=PLK.filter(([k,z])=>z.startsWith(n)||n.startsWith(z.split(' ')[0])&&z.split(' ').every((w,i)=>!n.split(' ')[i]||w.startsWith(n.split(' ')[i])));
+    let keys=new Set();pl.forEach(([k])=>PL[k].forEach(x=>keys.add(x)));Object.keys(D.K).forEach(k=>{if(nz(k)===n||nz(k).startsWith(n)&&n.length>=4)keys.add(k)});
+    if(!keys.size)return null;const best=new Map();keys.forEach(k=>(D.K[k]||[]).forEach(([i,r])=>{if(!best.has(i)||r<best.get(i))best.set(i,r)}));
+    return {label:pl.length?pl[0][0]:[...keys][0],keys:[...keys],list:[...best.entries()].sort((a,b)=>a[1]-b[1]||D.E[a[0]][0].localeCompare(D.E[b[0]][0]))}}
+  let tmr;function run(){const t=q.value.trim();sug.innerHTML='';sh.hidden=true;if(t.length<2){res.innerHTML='';setHits([]);return}
+    const m=t.toUpperCase().replace(/^HALA\s*/,'').match(/^(\d(?:\.\d)?|EH|NH)\s*[ ,·]\s*([A-Z]{1,2}\d{1,3}(?:-\d)?)$/);
+    if(m){const h=m[1],bn=m[2];const k=h+'|'+bn;const L=(BOOTH[k]||[]).map(i=>[i,3]);render('Stoisko '+h+' '+bn,L);show(h,bn);return}
+    const mc=MINE.find(z=>z.c&&z.c.toUpperCase()===t.toUpperCase());if(mc&&mc.h){res.innerHTML='<div class="xrh"><b>'+esc(mc.c+' '+mc.n)+'</b><small>'+esc(mc.w)+'</small></div>';setHits([]);show(mc.h,mc.s);return}
+    const hm=t.toUpperCase().replace(/^HALA\s*/,'').match(/^(\d\.\d|3|EH|NH)$/);if(hm&&D.L[hm[1]]){res.innerHTML='';show(hm[1]);return}
+    const c=cats(t);const n=nz(t),tok=n.split(' ').filter(Boolean);
+    const nm=[];D.E.forEach((e,i)=>{const z=nz(e[0]);if(tok.every(w=>z.includes(w)))nm.push([i,0])});
+    if(c&&c.list.length){const seen=new Set(c.list.map(x=>x[0]));const extra=nm.filter(x=>!seen.has(x[0]));render(c.label+' ('+c.keys.slice(0,4).join(', ')+')',c.list.concat(extra),'najpierw firmy z produktem w nazwie i słowach kluczowych');
+      const other=PLK.filter(([k,z])=>z.startsWith(n)&&k!==c.label).slice(0,6);if(other.length)sug.innerHTML=other.map(([k])=>'<button type="button">'+esc(k)+'</button>').join('');sug.querySelectorAll('button').forEach(b=>b.onclick=()=>{q.value=b.textContent;run()});return}
+    if(nm.length){render('Firmy: „'+t+'”',nm);return}
+    res.innerHTML='<p class="mutd">Nic nie znalazłem. Spróbuj krótszego fragmentu nazwy albo produktu po polsku lub angielsku.</p>';setHits([])}
+  q.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(run,200)});
+  const ready=fetch('x/ams26.json').then(r=>r.json()).then(j=>{D=j;D.E.forEach((e,i)=>e[1].forEach(([h,b])=>{const k=h+'|'+String(b).toUpperCase();(BOOTH[k]=BOOTH[k]||[]).push(i)}));
+    ORDER.filter(h=>D.L[h]).forEach(h=>{const b=document.createElement('button');b.type='button';b.dataset.h=h;b.textContent=h;b.onclick=()=>{sh.hidden=true;show(h)};hc.appendChild(b)});
+    info.textContent='Dane organizatora (plan hal Messe Frankfurt) z '+D.v+': '+D.E.length+' wystawców. Działa bez internetu. Wpisz produkt po polsku (felgi, łożyska, linki…), nazwę firmy albo numer stoiska. Przybliżaj dwoma palcami, dotknij stoiska, żeby zobaczyć firmy.'+(MINE.length?' Żółte = Twoi dostawcy (kod na stoisku).':'');
+    sug.innerHTML=['felgi','łożyska','amortyzatory','klocki hamulcowe','filtry','linki','wahacze','pompy wody'].map(k=>'<button type="button">'+k+'</button>').join('');sug.querySelectorAll('button').forEach(b=>b.onclick=()=>{q.value=b.textContent;run()})}).catch(()=>{info.textContent='Nie udało się wczytać mapy. Otwórz aplikację raz z internetem, żeby zapisała się offline.'});
+  return {show:(h,bn)=>ready.then(()=>{h=String(h||'');if(h==='3.1')h='3';show(h,bn)}),search:t=>ready.then(()=>{q.value=t;run()})};
 }
-{const DAYS=[['Śr','Śr 2.12'],['Czw','Czw 3.12'],['Pt','Pt 4.12']];const used=new Set();hch.classList.add('hdays');
- const mk=(h,n)=>{const b=document.createElement('button');b.type='button';b.dataset.h=h;b.innerHTML=esc(h)+(n?'<small>'+n+'</small>':'');b.addEventListener('click',()=>{mres.innerHTML='';openHall(h)});return b};
- DAYS.forEach(([k,lab])=>{const cnt={},first={};sup.forEach(x=>{if(x.k!=='plan'||!x.h||!String(x.w).startsWith(k))return;cnt[x.h]=(cnt[x.h]||0)+1;const tt=(String(x.w).match(/(\d\d:\d\d)/)||['','99:99'])[1];if(!first[x.h]||tt<first[x.h])first[x.h]=tt});
-   const hs=Object.keys(cnt).sort((a,b)=>first[a]<first[b]?-1:1);if(!hs.length)return;const row=document.createElement('div');row.innerHTML='<span>'+esc(lab)+'</span>';hs.forEach(h=>{used.add(h);row.appendChild(mk(h,cnt[h]))});hch.appendChild(row)});
- const rest=Object.keys(MD.halls);const row=document.createElement('div');row.innerHTML='<span>Wszystkie</span>';rest.forEach(h=>row.appendChild(mk(h,byHall[h]?byHall[h].length:0)));hch.appendChild(row)}
-document.querySelectorAll('.hp').forEach(f=>{const Pp=JSON.parse(f.dataset.pos);
-  Object.keys(Pp).forEach(h=>{if(!byHall[h])return;const b=document.createElement('button');b.type='button';b.className='hb';b.dataset.h=h;
-    const pl=byHall[h].filter(x=>x.k==='plan'),dd=['Śr','Czw','Pt'].filter(k=>pl.some(x=>String(x.w).startsWith(k)));
-    const C=f.dataset.l==='l1'?[51,42]:[49,43],k=2.05;const px=Math.min(90,Math.max(10,C[0]+(Pp[h][0]-C[0])*k)),py=Math.min(92,Math.max(8,C[1]+(Pp[h][1]-C[1])*k));
-    b.style.left=px+'%';b.style.top=py+'%';
-    b.textContent=h+' · '+(dd.length?dd.join('/')+' '+pl.length:'mail/rez. '+byHall[h].length);b.dataset.d=dd[0]||'x';
-    b.setAttribute('aria-label','Hala '+h+': '+(dd.length?'spotkania '+dd.join(', ')+', '+pl.length:'tylko poza planem i rezerwa, '+byHall[h].length));
-    b.addEventListener('click',()=>{mres.innerHTML='';showHall(h);openHall(h)});f.appendChild(b)})});
-let selCode='';
-function showHall(h){document.querySelectorAll('.hb').forEach(b=>b.classList.toggle('sel',b.dataset.h===h));
-  const L=(byHall[h]||[]).slice().sort((a,b)=>String(a.s).localeCompare(String(b.s),'pl',{numeric:true}));
-  mlist.innerHTML='<h4>Hala '+esc(h)+' · '+L.length+' dostawców</h4><ol>'+L.map(x=>'<li class="'+(x.c===selCode?'me':'')+'"><a href="#s-mapa" data-pick="'+esc(x.c)+'"><span class="st2">'+esc(x.s)+'</span><span><b>'+esc(x.n)+'</b><small>'+esc(x.c)+' · '+esc(x.w)+(KN[x.k]?' · '+KN[x.k]:'')+'</small></span></a></li>').join('')+'</ol>'}
-mlist.addEventListener('click',ev=>{const a=ev.target.closest('[data-pick]');if(!a)return;ev.preventDefault();pick(supBy[a.dataset.pick])});
-function pick(x){if(!x)return;selCode=x.c;
-  const bx=MD.booths.filter(b=>b.c===x.c);
-  mres.innerHTML='<a class="hit" href="#'+esc(x.id)+'"><b>'+esc(x.n)+'</b><span>'+(x.h?'Hala '+esc(x.h)+' ('+(lev(x.h)==='l2'?'poziom 2':'poziom 1')+') · stoisko '+esc(x.s):'brak hali i stoiska w planie')+'</span><span>'+esc(x.c)+' · '+esc(x.w)+' · karta ›</span>'+(x.h&&!bx.length?'<span>Stoiska nie zaznaczyłem na planie hali.</span>':'')+'</a>';
-  if(x.h){showHall(x.h);openHall(x.h,bx[0]?{c:x.c,st:bx[0].st}:null)}
-}
-mq.addEventListener('input',()=>{const t=mq.value.trim().toLowerCase();if(!t){mres.innerHTML='';return}
-  const hb=t.match(/^(\d(?:\.\d)?)\s*[·,\s]\s*([a-q]\d{1,3})$/i);if(hb){const b=MD.booths.find(z=>z.h===hb[1]&&z.st.toLowerCase()===hb[2].toLowerCase());if(b&&supBy[b.c]){location.hash=supBy[b.c].id;return}}
-  const hits=sup.filter(x=>x.c.toLowerCase().includes(t)||x.n.toLowerCase().includes(t));
-  const exact=hits.find(x=>x.c.toLowerCase()===t);
-  if(exact||hits.length===1){pick(exact||hits[0]);return}
-  mres.innerHTML=hits.length?hits.slice(0,8).map(x=>'<a class="hit" href="#s-mapa" data-i="'+sup.indexOf(x)+'"><b>'+esc(x.n)+'</b><span>'+esc(x.c)+(x.h?' · hala '+esc(x.h)+' · '+esc(x.s):'')+'</span></a>').join(''):'<p class="mutd">Nie ma takiego dostawcy w planie.</p>';
-});
-mres.addEventListener('click',ev=>{const a=ev.target.closest('[data-i]');if(!a)return;ev.preventDefault();pick(sup[+a.dataset.i])});
-document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{const x=supBy[a.dataset.go];if(x){mq.value=x.c;setTimeout(()=>pick(x),80)}}));
+{const MINE=[...document.querySelectorAll('.card[data-code]:not([data-copy])')].map(c=>({c:c.dataset.code,n:c.dataset.name,h:(c.dataset.hall==='3.1'?'3':c.dataset.hall||''),s:(c.dataset.stand||'').split(/[ +]/)[0],w:c.dataset.when||'',id:c.id}));
+ const X=xmapInit({mine:MINE,goCard:id=>{location.hash=id}});window.__xmap=X;
+ document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{const m=MINE.find(z=>z.c===a.dataset.go);if(m&&X)setTimeout(()=>X.show(m.h,m.s),120)}));}
 
 
 {const deck=document.getElementById('deck');if(deck){const tr=document.getElementById('track'),sl=[...tr.children],dd=document.getElementById('ddots');
