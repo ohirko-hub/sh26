@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl"><head><meta charset="utf-8">
+<html lang="pl" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D1934"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="FAST SH26">
@@ -758,8 +758,8 @@ body{font-family:var(--f-font)!important}
 .s3 .cmt{grid-column:2;grid-row:2;position:relative;height:clamp(10px,2.2cqh,18px);background:#FFFFFF10;border-radius:4px;overflow:hidden}
 .s3 .cmt i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;transform-origin:left}
 .s3 .cmt s{display:none}
-.s3 .cmr.car i{background:#B5C4DA99}.s3 .cmr.car>b{color:var(--f-light)}
-.s3 .cmr.lcv i{background:var(--f-pink)}.s3 .cmr.lcv>b{color:var(--f-pink)}
+.s3 .cmr.cmcar i{background:#B5C4DA80}.s3 .cmr.cmcar>b{color:var(--f-muted);font-weight:400}
+.s3 .cmr.cmlcv i{background:var(--f-pink)}.s3 .cmr.cmlcv>b{color:var(--f-pink)}
 .s3.on .cmt i{animation:f3gx .5s ease-out both;animation-delay:calc(var(--i,0) * 120ms + 250ms)}
 /* slajd 11 – dziś vs 2027 */
 .s3 .whq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(8px,1.4cqw,20px);align-items:stretch;flex:1 1 auto;min-height:0}
@@ -814,6 +814,75 @@ body{font-family:var(--f-font)!important}
 .s3 .mc{height:100%;justify-content:stretch}
 .s3 .mc.fut i{border-bottom:2px dashed var(--f-yellow)}
 
+/* v18c: LCV ważniejsze niż auto osobowe */
+.s3 .cmr.cmcar .cmt{height:clamp(6px,1.2cqh,10px)}
+.s3 .cmr.cmcar>b{font-size:clamp(12px,min(1.5cqw,2.7cqh),21px)}
+.s3 .cmr.cmcar .cml{font-weight:400;color:var(--f-muted)}
+.s3 .cmr.cmlcv .cmt{height:clamp(12px,2.6cqh,22px)}
+.s3 .cmr.cmlcv>b{font-size:clamp(16px,min(2.2cqw,4cqh),32px)}
+@container (max-aspect-ratio: 1/1) and (max-width: 560px){.s3 .cmr.cmcar>b{font-size:13px}.s3 .cmr.cmlcv>b{font-size:18px}.s3 .cmr.cmcar .cmt{height:6px}.s3 .cmr.cmlcv .cmt{height:13px}}
+.dtop{flex-wrap:wrap}.dtop .dsec{flex:1 1 100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;color:var(--mut)}.dtop .dsec select{min-height:40px;font-size:16px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--pan);color:var(--ink)}
+
+/* v18g: bez migania przy zmianie slajdu – tekst stoi, rosną tylko wykresy */
+.s3.on .a{animation:none!important}
+.s3:not(.on) .bt i,.s3:not(.on) .cvt i,.s3:not(.on) .cmt i{transform:scaleX(0)}
+.s3:not(.on) .mc i{transform:scaleY(0)}
+/* slajd 4: słupki rosną po kolei od najstarszego roku */
+.s3 .rv2{display:flex;align-items:stretch;gap:clamp(6px,1.4cqw,20px);height:100%;min-height:200px}
+.s3 .rv2 .col{flex:1;display:flex;flex-direction:column;height:100%;text-align:center}
+.s3 .rv2 .mt{padding-top:2.6em}
+.s3 .rv2 .col i{display:block;height:var(--h);background:var(--f-pink);border-radius:3px 3px 0 0;transform:none}
+.s3 .rv2 .col.y i{background:var(--f-yellow)}
+.s3 .rv2 .col.fut i{background:transparent;border:2px dashed var(--f-yellow);border-bottom:0}
+.s3 .rv2 .col span{font-weight:700;font-size:clamp(11px,min(1.4cqw,2.6cqh),20px);line-height:1.15}
+.s3 .rv2 .col span small{display:block;font-weight:700;font-size:.72em;color:var(--f-light);opacity:.85}
+.s3 .rv2 .col.fut span,.s3 .rv2 .col.fut em{color:var(--f-yellow)}
+.s3 .rv2 .col em{font-style:normal;color:var(--f-muted);font-size:clamp(10px,min(1.15cqw,2.1cqh),16px);margin-top:.4em}
+@keyframes rvup{from{height:0}}
+@keyframes rvlab{from{opacity:0}to{opacity:1}}
+.s3:not(.on) .rv2 .col i{height:0}.s3:not(.on) .rv2 .col span{opacity:0}
+.s3.on .rv2 .col i{animation:rvup .45s ease-out both;animation-delay:calc(var(--i) * 380ms + 150ms)}
+.s3.on .rv2 .col span{animation:rvlab .3s ease-out both;animation-delay:calc(var(--i) * 380ms + 450ms)}
+@container (max-aspect-ratio: 1/1){.s3 .rv2{height:44cqh;min-height:0}}
+@media (prefers-reduced-motion:reduce){.s3.on .rv2 .col i,.s3.on .rv2 .col span{animation:none}}
+.s3.on .rv2 .col.fut i{animation:rvup .45s ease-out both,rvlab .2s ease-out both;animation-delay:calc(var(--i) * 380ms + 150ms)}.s3:not(.on) .rv2 .col.fut i{opacity:0}
+
+/* v18h: slajd 3 – oś czasu rysuje się, kamienie milowe po kolei, potem liczby */
+.s3 .tl{border-top-color:var(--f-line)!important}
+.s3 .tl::after{content:"";position:absolute;left:0;top:-4px;height:4px;width:100%;background:var(--f-pink);transform-origin:left}
+@keyframes tlx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tly{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes tlin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.s3:not(.on) .tl::after{transform:scaleX(0)}
+.s3.on .tl::after{animation:tlx 1.9s linear both;animation-delay:.15s}
+.s3:not(.on) .tl li,.s3:not(.on) .kp2>div{opacity:0}
+.s3.on .tl li{animation:tlin .45s ease-out both;animation-delay:calc(var(--i) * 500ms + 200ms)}
+.s3.on .kp2>div{animation:tlin .45s ease-out both}
+.s3.on .kp2>div:nth-child(1){animation-delay:2.2s}.s3.on .kp2>div:nth-child(2){animation-delay:2.5s}
+@container (max-aspect-ratio: 1/1){
+ .s3 .tl{border-top:0!important;border-left-color:var(--f-line)!important}
+ .s3 .tl::after{top:0;left:-4px;width:4px;height:100%;transform-origin:top}
+ .s3:not(.on) .tl::after{transform:scaleY(0)}
+ .s3.on .tl::after{animation-name:tly}
+}
+@media (prefers-reduced-motion:reduce){.s3.on .tl::after,.s3.on .tl li,.s3.on .kp2>div{animation:none}}
+
+/* v18i: liczniki, slajd 14 czytelniejszy, slajd 15 kroki po kolei */
+.s3 .cu{font-variant-numeric:tabular-nums;white-space:nowrap}
+.s3 .oe .c3>b.xl{font-size:clamp(34px,min(6cqw,11cqh),90px)!important;line-height:1;color:var(--f-text)}
+.s3 .oe .hdt>b.xl{color:var(--f-pink)!important}
+.s3 .oe .c3{gap:.15em}
+.s3 .oe span:not(.zh):not(.pl){font-weight:700}
+.s3 .hdq{gap:clamp(8px,1.4cqw,18px)}
+.s3 .hdp{display:flex;gap:clamp(8px,1cqw,14px);align-items:flex-start;border-left:4px solid var(--f-pink)}
+.s3 .hdp img{width:clamp(22px,2.6cqw,36px);height:auto;flex:none;margin-top:.15em}
+.s3 .hdp b{display:block;font-size:clamp(13px,min(1.5cqw,2.7cqh),21px)!important}
+.s3:not(.on) .hdp,.s3:not(.on) .stq{opacity:0}
+.s3.on .hdp{animation:tlin .45s ease-out both;animation-delay:calc(var(--i) * 350ms + 300ms)}
+.s3.on .stq{animation:tlin .45s ease-out both;animation-delay:calc(var(--i) * 450ms + 250ms)}
+@container (max-aspect-ratio: 1/1) and (max-width: 560px){.s3 .oe .c3>b.xl{font-size:32px!important}.s3 .hdp b{font-size:14px!important}.s3 .hdp img{width:22px}}
+@media (prefers-reduced-motion:reduce){.s3.on .hdp,.s3.on .stq{animation:none}}
+
 main .card{display:block!important;margin-bottom:12px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-font)}
 #lock{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px max(6vw,20px) calc(24px + env(safe-area-inset-bottom));background:#0D1934;color:#fff}
@@ -860,7 +929,7 @@ async function go(pw,auto){
   try{
     const [P,v]=await unlock(pw);
     if(document.getElementById('rm').checked||auto){try{localStorage.setItem(PK,pw)}catch(_){}}
-    FILES=P.files;main.innerHTML=P.html+'<p class="ver">Wersja: '+v+'</p>';main.hidden=false;document.querySelector('.ttop').hidden=false;lock.remove();init();files();
+    FILES=P.files;main.innerHTML=P.html+'<p class="ver">Wersja: '+v+' · <span id="hits">otwarcia: …</span></p>';main.hidden=false;document.querySelector('.ttop').hidden=false;lock.remove();init();files();stats();
   }catch(x){err.textContent=auto?'':'Złe hasło. Przy pierwszym uruchomieniu potrzebny jest internet.';if(auto)try{localStorage.removeItem(PK)}catch(_){}}
 }
 document.getElementById('go').addEventListener('click',()=>go(document.getElementById('pw').value));
@@ -873,6 +942,20 @@ async function getFile(F){
   if(!r||!r.ok)throw new Error('brak pliku');
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(F.iv)},KEY,await r.arrayBuffer());
   return new File([pt],F.n,{type:F.t});
+}
+const CNT='https://abacus.jasoncameron.dev/hit/fastoriginal-sh26-team/';
+async function stats(){
+  const el=document.getElementById('hits');const LS='fastsh26team-hits';
+  const show=(o,d,off)=>{el.textContent='otwarcia: '+o+' · urządzenia: '+d+(off?' (stan z ostatniego połączenia)':'')};
+  let last=null;try{last=JSON.parse(localStorage.getItem(LS)||'null')}catch(_){}
+  const hit=async k=>{const r=await fetch(CNT+k,{cache:'no-store'});if(!r.ok)throw 0;return (await r.json()).value};
+  try{
+    const o=await hit('opens');
+    let first=false;try{first=!localStorage.getItem('fastsh26team-dev')}catch(_){}
+    const d=first?await hit('devices'):await fetch(CNT.replace('/hit/','/get/')+'devices',{cache:'no-store'}).then(r=>r.json()).then(j=>j.value);
+    if(first)try{localStorage.setItem('fastsh26team-dev','1')}catch(_){}
+    show(o,d,false);try{localStorage.setItem(LS,JSON.stringify([o,d]))}catch(_){}
+  }catch(_){if(last)show(last[0],last[1],true);else el.textContent='licznik dostępny po połączeniu z internetem'}
 }
 window.__teamFiles=()=>Promise.all(FILES.map(getFile));
 function files(){
@@ -898,18 +981,23 @@ function init(){
    cam.style.transform='translate('+tx+'px,'+ty+'px) scale('+z.s+')';zm.dataset.z=i;zcap.innerHTML=z.t;document.querySelectorAll('.zsteps span').forEach(s=>s.classList.toggle('on',+s.dataset.z===i))};
  const zplay=()=>{zt.forEach(clearTimeout);zt=[];if(!cam)return;cam.style.transition='none';zset(0);void cam.offsetWidth;cam.style.transition='';zt.push(setTimeout(()=>zset(1),1800),setTimeout(()=>zset(2),4200))};
  document.querySelectorAll('.zsteps span').forEach(s=>s.addEventListener('click',()=>{zt.forEach(clearTimeout);zset(+s.dataset.z)}));
- let cur=-1;const act=i=>{if(i===cur)return;cur=i;sl.forEach((s,j)=>{s.classList.remove('on');if(j===i){void s.offsetWidth;s.classList.add('on');const sc=s.querySelector('.in');if(sc)sc.scrollTop=0;cnt(s);fit3(s);if(s.classList.contains('s-zoom'))zplay()}});[...dd.children].forEach((d,j)=>d.classList.toggle('on',j===i))};
+ const cuFmt=(v,sep)=>sep?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '):String(v);
+ const cuSet=(c,v)=>{c.textContent=(c.dataset.pre||'')+cuFmt(v,c.dataset.sep)+(c.dataset.suf||'')};
+ const cuReset=s=>s.querySelectorAll('.cu').forEach(c=>cuSet(c,0));
+ const cuRun=s=>{const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;s.querySelectorAll('.cu').forEach(c=>{const to=+c.dataset.to;if(rm){cuSet(c,to);return}cuSet(c,0);const t0=performance.now()+250;const f=t=>{if(!s.classList.contains('on'))return;const k=Math.max(0,Math.min(1,(t-t0)/1200)),v=Math.round(to*(1-Math.pow(1-k,3)));cuSet(c,v);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})};
+ let cur=-1;const act=i=>{if(i===cur)return;cur=i;sl.forEach((s,j)=>{s.classList.remove('on');if(j!==i)cuReset(s);if(j===i){void s.offsetWidth;s.classList.add('on');const sc=s.querySelector('.in');if(sc)sc.scrollTop=0;cnt(s);s.querySelectorAll('.cu').forEach(c=>cuSet(c,+c.dataset.to));fit3(s);cuRun(s);if(s.classList.contains('s-zoom'))zplay()}});[...dd.children].forEach((d,j)=>d.classList.toggle('on',j===i))};
  const fit3=s=>{const n=s&&s.querySelector(':scope>.in');if(!n)return;n.style.transform='';n.style.width='';n.style.height='';let z=1;for(let k=0;k<5;k++){const ch=n.clientHeight,sh=n.scrollHeight;if(sh<=ch+1)break;z=Math.max(.5,z*ch/sh*.995);n.style.width=(100/z)+'%';n.style.height=(100/z)+'%';n.style.transform='scale('+z+')'}n.dataset.z=z.toFixed(2)};
  const fitAll3=()=>sl.forEach(fit3);
  const idx=()=>Math.round(tr.scrollLeft/tr.clientWidth);let tm;tr.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>act(idx()),80)});
  let f3t;const f3q=()=>{clearTimeout(f3t);f3t=setTimeout(()=>{fitAll3();if(zm&&zm.dataset.z)zset(+zm.dataset.z)},120)};addEventListener('resize',f3q);try{new ResizeObserver(f3q).observe(tr)}catch(_){};if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f3q);addEventListener('load',f3q);setTimeout(f3q,400);
  document.querySelectorAll('.dgo').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.t);if(t)t.click()}));
+ {const ds=document.getElementById('dsec');if(ds){try{const v=localStorage.getItem('deck-sec');if(v&&ds.querySelector('option[value="'+v+'"]'))ds.value=v}catch(_){}ds.addEventListener('change',()=>{try{localStorage.setItem('deck-sec',ds.value)}catch(_){}})}}
  const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'})};
  document.getElementById('dprev').addEventListener('click',()=>go(idx()-1));document.getElementById('dnext').addEventListener('click',()=>go(idx()+1));
  const fb=document.getElementById('dfull');fb.addEventListener('click',()=>{const on=!deck.classList.contains('full');deck.classList.toggle('full',on);fb.textContent=on?'Zamknij':'Pełny ekran';if(!on&&typeof stopPlay==='function')stopPlay();document.body.style.overflow=on?'hidden':'';setTimeout(()=>{go(cur<0?0:cur);if(sl[cur]&&sl[cur].classList.contains('s-zoom'))zset(+(zm.dataset.z||2))},60);try{if(on&&deck.requestFullscreen)deck.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(_){}});
  const pb=document.getElementById('dplay'),prog=document.createElement('div');prog.className='dprog';deck.appendChild(prog);let pt=null,playing=false;
  const stopPlay=()=>{playing=false;deck.classList.remove('playing');clearTimeout(pt);pb.textContent='▶ Odtwórz';prog.style.transition='none';prog.style.width='0'};
- const step=()=>{if(!playing)return;const i=idx(),d=+(sl[i].dataset.dur||5000);prog.style.transition='none';prog.style.width='0';void prog.offsetWidth;prog.style.transition='width '+d+'ms linear';prog.style.width='100%';
+ const step=()=>{if(!playing)return;const i=idx(),ds=document.getElementById('dsec'),d=ds?(+ds.value||8)*1000:+(sl[i].dataset.dur||5000);prog.style.transition='none';prog.style.width='0';void prog.offsetWidth;prog.style.transition='width '+d+'ms linear';prog.style.width='100%';
    pt=setTimeout(()=>{if(!playing)return;if(i>=sl.length-1){stopPlay();return}go(i+1);setTimeout(step,500)},d)};
  pb.addEventListener('click',()=>{if(playing){stopPlay();return}if(!deck.classList.contains('full'))fb.click();playing=true;deck.classList.add('playing');pb.textContent='❚❚ Pauza';setTimeout(()=>{if(idx()>=sl.length-1){tr.scrollTo({left:0});cur=-1}setTimeout(()=>{cur=-1;act(idx());step()},300)},200)});
  tr.addEventListener('pointerdown',()=>{if(playing)stopPlay()});
