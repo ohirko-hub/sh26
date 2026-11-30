@@ -916,6 +916,24 @@ body{font-family:var(--f-font)!important}
 @container (max-aspect-ratio: 1/1){
  .s3 .pwtop{flex-direction:column;align-items:flex-start}.s3 .pwg{grid-template-columns:1fr 1fr}.s3 .pwbar{grid-template-columns:1fr}.s3 .pwst{grid-template-columns:1fr 1fr}
 }
+/* ME slide */
+.s3 .mel{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6cqw,24px);flex-shrink:0}
+.s3 .mel>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.s3 .mel b{color:var(--f-yellow);font-size:clamp(11px,min(1.1cqw,2cqh),15px);text-transform:uppercase;letter-spacing:.02em}
+.s3 .mel p{margin:2px 0 0;color:var(--f-text);font-size:clamp(10.5px,min(1.05cqw,1.9cqh),14px);line-height:1.35}
+.k-me .in>*{flex-shrink:0!important}
+@container (max-aspect-ratio: 1/1){.s3 .mel{grid-template-columns:1fr;gap:8px}}
+/* PACK slide */
+.s3 .pkg{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(10px,2cqw,28px);align-items:center;flex-shrink:0}
+.s3 .pkimg{background:#fff;border-radius:8px;padding:clamp(6px,1cqw,14px)}.s3 .pkimg img{width:100%;display:block}
+.s3 .pkr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(4px,1cqh,12px)}
+.s3 .pkr li{display:grid;grid-template-columns:auto 1fr;gap:clamp(6px,.9cqw,12px);align-items:start}
+.s3 .pkr i{font-style:normal;width:1.7em;height:1.7em;border-radius:50%;background:var(--f-yellow);color:var(--f-navy);font-weight:700;display:grid;place-items:center;font-size:clamp(11px,1.1cqw,15px)}
+.s3 .pkr b{display:block;font-size:clamp(11.5px,min(1.2cqw,2.1cqh),17px)}.s3 .pkr .zh{font-size:clamp(11px,min(1.1cqw,2cqh),15px)}.s3 .pkr .pl{font-size:clamp(9.5px,min(.9cqw,1.7cqh),12px)}
+.s3 .pkl{display:flex;justify-content:space-between;align-items:center;gap:12px;border-left:4px solid var(--f-pink);flex-shrink:0}
+.s3 .pkgo{background:var(--f-pink);color:#fff;border-radius:8px;padding:10px 16px;font-weight:700;text-decoration:none;white-space:nowrap;font-size:clamp(13px,1.2cqw,17px)}
+.k-pack .in>*{flex-shrink:0!important}
+@container (max-aspect-ratio: 1/1){.s3 .pkg{grid-template-columns:1fr}.s3 .pkl{flex-direction:column;align-items:stretch;text-align:left}.s3 .pkgo{text-align:center}}
 
 main .card{display:block!important;margin-bottom:12px}
 main .card:not(.on){display:none!important}
