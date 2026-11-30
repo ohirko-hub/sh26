@@ -952,6 +952,13 @@ body{font-family:var(--f-font)!important}
 @container (max-aspect-ratio: 1/1){
  .s3 .pwtop{flex-direction:column;align-items:flex-start}.s3 .pwg{grid-template-columns:1fr 1fr}.s3 .pwbar{grid-template-columns:1fr}.s3 .pwst{grid-template-columns:1fr 1fr}
 }
+/* ME slide */
+.s3 .mel{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6cqw,24px);flex-shrink:0}
+.s3 .mel>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.s3 .mel b{color:var(--f-yellow);font-size:clamp(11px,min(1.1cqw,2cqh),15px);text-transform:uppercase;letter-spacing:.02em}
+.s3 .mel p{margin:2px 0 0;color:var(--f-text);font-size:clamp(10.5px,min(1.05cqw,1.9cqh),14px);line-height:1.35}
+.k-me .in>*{flex-shrink:0!important}
+@container (max-aspect-ratio: 1/1){.s3 .mel{grid-template-columns:1fr;gap:8px}}
 :root{--brand:#0b1f4b;--brand2:#e0115f}
 .top{padding-top:calc(14px + env(safe-area-inset-top))!important;background:var(--brand)!important}
 .ch{background:var(--brand)!important}.dc[aria-pressed=true],.gbl{background:var(--brand2)!important;border-color:var(--brand2)!important}
@@ -1347,7 +1354,7 @@ document.getElementById('dlb').addEventListener('click',()=>{
 }
 
 {const pv=document.getElementById('pv');if(pv){const n=document.getElementById('pvn'),fb=document.getElementById('pvfull'),msg=document.getElementById('flmsg');
- const ix=()=>Math.round(pv.scrollLeft/pv.clientWidth);pv.addEventListener('scroll',()=>{n.textContent=(ix()+1)+' / 18'});
+ const ix=()=>Math.round(pv.scrollLeft/pv.clientWidth);pv.addEventListener('scroll',()=>{n.textContent=(ix()+1)+' / 19'});
  let x=null;const close=()=>{pv.classList.remove('full');x&&x.remove();x=null;document.body.style.overflow=''};
  fb.addEventListener('click',()=>{const i=ix();pv.classList.add('full');document.body.style.overflow='hidden';x=document.createElement('button');x.className='dkvx';x.textContent='Zamknij';x.onclick=()=>{const j=ix();close();pv.scrollLeft=j*pv.clientWidth};document.body.appendChild(x);requestAnimationFrame(()=>pv.scrollLeft=i*pv.clientWidth)});
  addEventListener('keydown',e=>{if(!pv.classList.contains('full'))return;if(e.key==='Escape')x&&x.click();if(e.key==='ArrowRight')pv.scrollBy({left:pv.clientWidth});if(e.key==='ArrowLeft')pv.scrollBy({left:-pv.clientWidth})});
